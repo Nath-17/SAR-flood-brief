@@ -24,6 +24,7 @@ wheels/
 
 # Notebooks
 .ipynb_checkpoints/
+/scripts/
 
 # Tools caches
 .pytest_cache/
