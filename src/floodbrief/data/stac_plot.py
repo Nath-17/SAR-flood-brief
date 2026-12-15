@@ -2,7 +2,6 @@ import matplotlib.pyplot as plt
 import xarray as xr
 
 from floodbrief.data.stac_import import ImagePair
-from floodbrief.data.utils import to_db
 
 # Same display range for "before" and "after": otherwise the comparison is meaningless
 DB_RANGE = {"vv": (-25.0, 0.0), "vh": (-30.0, -5.0)}
@@ -10,14 +9,20 @@ DIFF_RANGE = 10.0  # dB, symmetric around 0
 
 
 def plot_pair(
-    before: xr.Dataset, after: xr.Dataset, pair: ImagePair, title: str
+    before: xr.Dataset,
+    after: xr.Dataset,
+    pair: ImagePair,
+    title: str,
 ) -> plt.Figure:
-    """2 x 3 grid: for VV and VH, the before image, the after image and their difference."""
+    """2 x 3 grid: for VV and VH, the before image, the after image and their difference.
+
+    Images are expected in dB (see preprocessing.run_preprocessing).
+    """
     fig, axes = plt.subplots(2, 3, figsize=(15, 9), constrained_layout=True)
 
     for row, band in zip(axes, ("vv", "vh"), strict=True):
-        before_db = to_db(before[band])
-        after_db = to_db(after[band])
+        before_db = before[band]
+        after_db = after[band]
         vmin, vmax = DB_RANGE[band]
         name = band.upper()
         panels = [

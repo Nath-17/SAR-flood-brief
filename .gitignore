@@ -12,7 +12,7 @@ wheels/
 # Secrets
 .env
 
-# Geospatial data & model artifacts (never in Git)
+# Geospatial data & model artifacts
 /data/
 *.tif
 *.tiff
@@ -24,6 +24,7 @@ wheels/
 
 # Notebooks
 .ipynb_checkpoints/
+
 /scripts/
 
 # Tools caches
